@@ -1,0 +1,11 @@
+# Blokir semua akses web ke file aplikasi Laravel (app, vendor, .env, storage, database).
+# Letakkan file ini di htdocs/laravel/.htaccess
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

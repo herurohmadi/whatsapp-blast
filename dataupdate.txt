@@ -1,0 +1,78 @@
+UPDATE TEMPLATE TAMPILAN - WA LAYANAN (POS KC BANTUL 55700)
+Paket kumulatif: Revisi 1 (template Velora) + Revisi 2 (tombol, toolbar, dropdown, grup baru)
+Dibuat : 17 Desember 2026
+
+CARA PAKAI
+1. Ekstrak update.zip.
+2. Salin folder `app`, `public`, dan `resources` ke folder proyek (timpa file yang sama).
+   File dataupdate.txt ini tidak perlu disalin.
+3. Tidak perlu composer/npm, migrate, atau seed. Jika perlu: php artisan view:clear
+4. Muat ulang browser dengan Ctrl+F5 (CSS/JS diberi versi ?v=2 agar cache terganti).
+
+CATATAN
+- Satu-satunya perubahan di sisi server: ContactController (fitur grup baru, lihat di bawah).
+  Route, model, migrasi, database/skema, .env, dan service tidak diubah.
+- Tidak ada file yang dihapus.
+
+=====================================================================
+FILE DITAMBAHKAN (2)
+=====================================================================
+public/css/velora.css
+    Stylesheet tema bersama (teal glass). Revisi 2 menambah: tinggi kontrol seragam 44px,
+    gaya toolbar filter, tombol aksi ikon, dan dropdown kustom.
+
+public/js/velora.js   (BARU di revisi 2)
+    Mengubah <select class="form-select"> menjadi dropdown kustom yang cantik (menu bulat,
+    centang pada pilihan, buka ke atas bila ruang bawah sempit, navigasi keyboard
+    panah/Enter/Esc, responsif). <select> asli tetap ada dan ikut terkirim bersama form;
+    event "change" tetap dipicu sehingga filter di halaman Kirim Pesan tetap berfungsi.
+    Tambahkan atribut data-native pada select bila ingin tetap memakai dropdown bawaan browser.
+
+=====================================================================
+FILE DIUBAH (15)
+=====================================================================
+app/Http/Controllers/ContactController.php   (REVISI 2)
+    Method validated() (dipakai store & update): menerima field baru `new_group_name`.
+    Jika diisi, grup dicari berdasarkan nama atau dibuat otomatis (firstOrCreate), lalu
+    dipakai sebagai grup kontak. Jika kosong, perilaku lama (pilih grup lewat dropdown) tetap.
+
+resources/views/contacts/_form.blade.php   (REVISI 2)
+    Bagian Grup: tautan "Tulis grup baru" <-> "Pilih grup yang ada". Mode tulis menampilkan
+    input nama grup; dropdown dinonaktifkan. Memberi petunjuk bila nama yang diketik sudah ada
+    (kontak akan masuk ke grup itu, tidak membuat duplikat). Nilai tetap terjaga bila validasi gagal.
+    Berlaku di halaman Tambah dan Edit Kontak.
+
+resources/views/contacts/index.blade.php   (REVISI 1 + 2)
+    Toolbar filter ditata ulang: kolom cari, dropdown grup, Filter, Reset, Import CSV, dan
+    Tambah Kontak kini sejajar di tinggi yang sama (label dipindah ke placeholder/aria-label);
+    di ponsel menjadi susunan bertumpuk rapi. Tombol Edit/Hapus diganti ikon bulat seragam 36px.
+
+resources/views/groups/index.blade.php   (REVISI 1 + 2)
+    Tombol Hapus memakai gaya ikon bulat seragam. Penyesuaian warna tema.
+
+resources/views/layouts/app.blade.php   (REVISI 1 + 2)
+    Top bar bergaya Velora; sekarang juga memuat public/js/velora.js. CSS/JS diberi ?v=2.
+    Modal dan JS fungsional tidak berubah.
+
+resources/views/auth/login.blade.php   (REVISI 1 + 2)
+    Gaya login tema Velora (form/route/field tidak berubah). Versi CSS ?v=2.
+
+resources/views/dashboard.blade.php   (REVISI 1)
+    Dashboard bergaya referensi: kartu statistik kaca, aktivitas pengiriman, gauge
+    keberhasilan, kartu gelap koneksi WhatsApp, aksi cepat, pengingat keamanan.
+
+resources/views/blast/create.blade.php
+resources/views/campaigns/index.blade.php
+resources/views/campaigns/show.blade.php
+resources/views/contacts/create.blade.php
+resources/views/contacts/edit.blade.php
+resources/views/contacts/import.blade.php
+resources/views/settings/index.blade.php
+resources/views/whatsapp/index.blade.php   (REVISI 1)
+    Hanya penyesuaian warna inline ke palet teal. Struktur dan logika tidak berubah.
+    (Dropdown di halaman ini otomatis memakai gaya baru lewat velora.js.)
+
+=====================================================================
+FILE DIHAPUS (0)
+=====================================================================
+Tidak ada.
